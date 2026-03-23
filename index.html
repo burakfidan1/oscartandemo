@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oscar Tan — Artist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            ink: '#111111',
+            paper: '#FFFFFF',
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Lightbox overlay */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: rgba(255, 255, 255, 0.96);
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+
+    #lightbox.active {
+      display: flex;
+    }
+
+    #lightbox img {
+      max-height: 90vh;
+      max-width: 90vw;
+      object-fit: contain;
+    }
+
+    /* Sidebar nav link underline animation */
+    .nav-link {
+      position: relative;
+      display: inline-block;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1px;
+      background-color: #111111;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Masonry image hover */
+    .gallery-item img {
+      transition: transform 0.5s ease, opacity 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Section fade-in on scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    #mobile-menu.open {
+      max-height: 300px;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink">
+
+  <!-- ═══════════════════════════════════════════
+       MOBILE / TABLET TOP NAV (< 1024px)
+  ═══════════════════════════════════════════ -->
+  <header class="lg:hidden fixed top-0 left-0 right-0 z-50 bg-paper border-b border-neutral-100">
+    <div class="flex items-center justify-between px-6 py-5">
+      <a href="#works" class="text-lg font-bold tracking-tight text-ink">Oscar Tan</a>
+      <button id="menu-toggle" aria-label="Toggle menu" class="flex flex-col gap-1.5 group">
+        <span class="block w-6 h-px bg-ink transition-all duration-300 group-[.open]:rotate-45 group-[.open]:translate-y-2"></span>
+        <span class="block w-6 h-px bg-ink transition-all duration-300 group-[.open]:opacity-0"></span>
+        <span class="block w-6 h-px bg-ink transition-all duration-300 group-[.open]:-rotate-45 group-[.open]:-translate-y-2"></span>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="px-6 pb-0">
+      <ul class="flex flex-col gap-5 pb-6 border-t border-neutral-100 pt-5">
+        <li><a href="#works"   class="nav-link text-sm tracking-[0.15em] uppercase text-ink font-medium">Works</a></li>
+        <li><a href="#about"   class="nav-link text-sm tracking-[0.15em] uppercase text-ink font-medium">About</a></li>
+        <li><a href="#contact" class="nav-link text-sm tracking-[0.15em] uppercase text-ink font-medium">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       LAYOUT WRAPPER
+  ═══════════════════════════════════════════ -->
+  <div class="flex min-h-screen">
+
+    <!-- ───────────────────────────────────────
+         FIXED SIDEBAR (≥ 1024px)
+    ─────────────────────────────────────────── -->
+    <aside class="hidden lg:flex flex-col fixed top-0 left-0 h-screen w-[250px] px-10 py-14 z-40 bg-paper">
+
+      <!-- Artist Name -->
+      <div class="mb-16">
+        <h1 class="text-2xl font-bold tracking-tight leading-snug text-ink">Oscar<br/>Tan</h1>
+        <p class="mt-3 text-[11px] tracking-[0.25em] uppercase text-neutral-400 font-light">Fine Art & Photography</p>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1">
+        <ul class="flex flex-col gap-7">
+          <li>
+            <a href="#works" class="nav-link active text-sm tracking-[0.2em] uppercase text-ink font-medium">Works</a>
+          </li>
+          <li>
+            <a href="#about" class="nav-link text-sm tracking-[0.2em] uppercase text-ink font-medium">About</a>
+          </li>
+          <li>
+            <a href="#contact" class="nav-link text-sm tracking-[0.2em] uppercase text-ink font-medium">Contact</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Bottom info -->
+      <div class="mt-auto">
+        <p class="text-[10px] tracking-[0.15em] uppercase text-neutral-300 leading-relaxed">
+          &copy; 2026<br/>All rights reserved
+        </p>
+      </div>
+    </aside>
+
+    <!-- ───────────────────────────────────────
+         MAIN CONTENT (right of sidebar)
+    ─────────────────────────────────────────── -->
+    <main class="w-full lg:ml-[250px] pt-24 lg:pt-0">
+
+      <!-- ═══════ WORKS SECTION ═══════ -->
+      <section id="works" class="px-6 sm:px-10 lg:px-14 pt-14 pb-24">
+
+        <!-- Section label -->
+        <div class="mb-12 fade-in">
+          <p class="text-[10px] tracking-[0.3em] uppercase text-neutral-400 mb-2">Selected Works</p>
+          <h2 class="text-3xl font-bold tracking-tight">Gallery</h2>
+        </div>
+
+        <!-- Masonry Grid -->
+        <div class="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8" id="gallery">
+
+          <!-- Image 1 — vertical -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/11/800/1200">
+            <img src="https://picsum.photos/seed/11/800/1200" alt="Work 01" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 01</p>
+          </div>
+
+          <!-- Image 2 — horizontal -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/22/800/600">
+            <img src="https://picsum.photos/seed/22/800/600" alt="Work 02" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 02</p>
+          </div>
+
+          <!-- Image 3 — vertical -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/33/800/1100">
+            <img src="https://picsum.photos/seed/33/800/1100" alt="Work 03" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 03</p>
+          </div>
+
+          <!-- Image 4 — square-ish -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/44/800/900">
+            <img src="https://picsum.photos/seed/44/800/900" alt="Work 04" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 04</p>
+          </div>
+
+          <!-- Image 5 — horizontal -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/55/800/550">
+            <img src="https://picsum.photos/seed/55/800/550" alt="Work 05" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 05</p>
+          </div>
+
+          <!-- Image 6 — vertical -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/66/800/1200">
+            <img src="https://picsum.photos/seed/66/800/1200" alt="Work 06" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 06</p>
+          </div>
+
+          <!-- Image 7 — horizontal -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/77/800/600">
+            <img src="https://picsum.photos/seed/77/800/600" alt="Work 07" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 07</p>
+          </div>
+
+          <!-- Image 8 — tall vertical -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/88/800/1300">
+            <img src="https://picsum.photos/seed/88/800/1300" alt="Work 08" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 08</p>
+          </div>
+
+          <!-- Image 9 — horizontal -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/99/800/500">
+            <img src="https://picsum.photos/seed/99/800/500" alt="Work 09" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 09</p>
+          </div>
+
+          <!-- Image 10 — vertical -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/110/800/1100">
+            <img src="https://picsum.photos/seed/110/800/1100" alt="Work 10" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 10</p>
+          </div>
+
+          <!-- Image 11 — horizontal -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/121/800/640">
+            <img src="https://picsum.photos/seed/121/800/640" alt="Work 11" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 11</p>
+          </div>
+
+          <!-- Image 12 — tall vertical -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/132/800/1250">
+            <img src="https://picsum.photos/seed/132/800/1250" alt="Work 12" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 12</p>
+          </div>
+
+          <!-- Image 13 — horizontal -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/143/800/560">
+            <img src="https://picsum.photos/seed/143/800/560" alt="Work 13" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 13</p>
+          </div>
+
+          <!-- Image 14 — vertical -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/154/800/1050">
+            <img src="https://picsum.photos/seed/154/800/1050" alt="Work 14" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 14</p>
+          </div>
+
+          <!-- Image 15 — horizontal -->
+          <div class="gallery-item break-inside-avoid overflow-hidden cursor-zoom-in fade-in" data-src="https://picsum.photos/seed/165/800/580">
+            <img src="https://picsum.photos/seed/165/800/580" alt="Work 15" loading="lazy" class="w-full block" />
+            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-neutral-400">No. 15</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══════ ABOUT SECTION ═══════ -->
+      <section id="about" class="px-6 sm:px-10 lg:px-14 py-24 border-t border-neutral-100">
+        <div class="max-w-xl fade-in">
+          <p class="text-[10px] tracking-[0.3em] uppercase text-neutral-400 mb-2">The Artist</p>
+          <h2 class="text-3xl font-bold tracking-tight mb-10">About</h2>
+
+          <p class="text-base text-neutral-500 leading-loose mb-6 font-light">
+            Oscar Tan is a visual artist and photographer based in Singapore, working across painting, mixed media, and large-format film photography. His practice explores the tension between memory and materiality — the way light falls on forgotten objects, the way silence accumulates in empty rooms.
+          </p>
+          <p class="text-base text-neutral-500 leading-loose mb-10 font-light">
+            His work has been exhibited across Southeast Asia and Europe, with solo presentations in Singapore, Berlin, and Madrid. He holds an MFA from the Nanyang Academy of Fine Arts and was a recipient of the National Arts Council Visual Arts Grant.
+          </p>
+
+          <!-- Two-col stats -->
+          <div class="grid grid-cols-2 gap-8 border-t border-neutral-100 pt-10">
+            <div>
+              <p class="text-3xl font-bold tracking-tight mb-1">12+</p>
+              <p class="text-[11px] tracking-[0.2em] uppercase text-neutral-400">Years of Practice</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold tracking-tight mb-1">40+</p>
+              <p class="text-[11px] tracking-[0.2em] uppercase text-neutral-400">Exhibitions</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold tracking-tight mb-1">300+</p>
+              <p class="text-[11px] tracking-[0.2em] uppercase text-neutral-400">Works Completed</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold tracking-tight mb-1">18</p>
+              <p class="text-[11px] tracking-[0.2em] uppercase text-neutral-400">Countries Shown</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ CONTACT SECTION ═══════ -->
+      <section id="contact" class="px-6 sm:px-10 lg:px-14 py-24 border-t border-neutral-100">
+        <div class="max-w-xl fade-in">
+          <p class="text-[10px] tracking-[0.3em] uppercase text-neutral-400 mb-2">Get in Touch</p>
+          <h2 class="text-3xl font-bold tracking-tight mb-4">Contact</h2>
+          <p class="text-base text-neutral-400 leading-relaxed mb-12 font-light">
+            For exhibition enquiries, acquisitions, or press — please reach out directly.
+          </p>
+
+          <form class="flex flex-col gap-6" onsubmit="handleSubmit(event)">
+            <div class="flex flex-col gap-2">
+              <label class="text-[10px] tracking-[0.25em] uppercase text-neutral-400">Name</label>
+              <input
+                type="text"
+                required
+                placeholder="Your full name"
+                class="bg-transparent border-b border-neutral-200 py-3 text-sm text-ink placeholder:text-neutral-300 focus:outline-none focus:border-ink transition-colors duration-300"
+              />
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="text-[10px] tracking-[0.25em] uppercase text-neutral-400">Email</label>
+              <input
+                type="email"
+                required
+                placeholder="your@email.com"
+                class="bg-transparent border-b border-neutral-200 py-3 text-sm text-ink placeholder:text-neutral-300 focus:outline-none focus:border-ink transition-colors duration-300"
+              />
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="text-[10px] tracking-[0.25em] uppercase text-neutral-400">Message</label>
+              <textarea
+                rows="4"
+                required
+                placeholder="Tell me about your inquiry…"
+                class="bg-transparent border-b border-neutral-200 py-3 text-sm text-ink placeholder:text-neutral-300 focus:outline-none focus:border-ink transition-colors duration-300 resize-none"
+              ></textarea>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="group inline-flex items-center gap-3 text-[11px] tracking-[0.25em] uppercase font-medium text-ink hover:text-neutral-400 transition-colors duration-300"
+              >
+                <span>Send Message</span>
+                <span class="block w-8 h-px bg-ink group-hover:w-14 transition-all duration-500"></span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Social links -->
+          <div class="mt-16 pt-10 border-t border-neutral-100 flex gap-8">
+            <a href="#" class="nav-link text-[10px] tracking-[0.2em] uppercase text-neutral-400 hover:text-ink transition-colors duration-300">Instagram</a>
+            <a href="#" class="nav-link text-[10px] tracking-[0.2em] uppercase text-neutral-400 hover:text-ink transition-colors duration-300">Artsy</a>
+            <a href="#" class="nav-link text-[10px] tracking-[0.2em] uppercase text-neutral-400 hover:text-ink transition-colors duration-300">Artforum</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="px-6 sm:px-10 lg:px-14 py-8 border-t border-neutral-100 lg:hidden">
+        <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-300">&copy; 2026 Oscar Tan. All rights reserved.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       LIGHTBOX
+  ═══════════════════════════════════════════ -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button id="lightbox-close" aria-label="Close" class="absolute top-6 right-8 text-[10px] tracking-[0.25em] uppercase text-neutral-400 hover:text-ink transition-colors duration-200">Close</button>
+    <img id="lightbox-img" src="" alt="Full view" />
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    // ── Mobile menu toggle ──────────────────────
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // ── Sidebar active link on scroll ──────────
+    const sections = document.querySelectorAll('section[id]');
+    const sidebarLinks = document.querySelectorAll('aside .nav-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          sidebarLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(section => observer.observe(section));
+
+    // ── Scroll fade-in ──────────────────────────
+    const fadeEls = document.querySelectorAll('.fade-in');
+
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    fadeEls.forEach(el => fadeObserver.observe(el));
+
+    // ── Lightbox ────────────────────────────────
+    const lightbox    = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lbClose     = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.dataset.src;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ── Contact form ────────────────────────────
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type=submit]');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<span>Sent</span><span class="block w-14 h-px bg-ink"></span>';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
